@@ -27,7 +27,13 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
 - 所有参与发布的成员在 GitHub 和 SignPath 启用多因素认证。按实际团队列出提交、审查和批准人员，确认 [签名策略](../CODE_SIGNING.md) 描述准确。
 - 如实列明 [AI-chat-rag 上游来源](https://github.com/zhanghang2017/AI-chat-rag/tree/88660882bc5464bac5c7e7499cbac8a51c07dc3a)。文栖使用独立仓库并复用了部分代码。基金会对修改上游软件的构建有额外要求，涉及可见的 fork 关系、上游签名和分支来源。请先向基金会确认文栖的具体适用条件。
 - 披露打包的 WebView2、Visual C++ 运行库、Node.js、ONNX Runtime 和模型权重。向基金会确认系统库例外及第三方许可范围。不要申请用文栖的身份单独签署第三方二进制文件。
-- 目前是 Windows 本地构建。正式签名前要建立可验证的自动构建并逐次批准签名申请，本地 SignTool 流程不能代替 SignPath 托管签名。
+- v1.4.1 发行附件在本地构建。申请前请核对下方自动构建记录。正式签名还需要接入 SignPath 并逐次批准签名申请。
+
+### 从源码自动构建 Windows 测试包
+
+1. 打开 [Windows 构建工作流](https://github.com/Dawn-model/WenQi/actions/workflows/windows-build.yml)，选择 **Run workflow** 和 `main` 分支，确认运行。
+2. 核对提交编号、测试和打包日志。若微软更新了运行组件导致哈希不符，先验证新版本的来源和数字签名，再审查更新固定哈希的改动并复测。
+3. 成功后在运行记录的 **Artifacts** 下载 `WenQi-Windows-x64-unsigned`，解压后核对其中的安装包与 SHA256SUMS.txt。产物保留 3 天。此流程不会签名、创建标签或更新 Releases。
 
 ## 3. 提交免费签名申请
 
@@ -50,7 +56,7 @@ We would like to request signing for our Windows desktop application and install
 
 填写后确认条款并自行提交。若当前条件不符合，请按基金会反馈补充资料或调整构建流程。不要声称已得到资助或拥有证书。
 
-## 4. 获批后接入 GitHub Actions
+## 4. 获批后在 GitHub Actions 中接入 SignPath
 
 1. 根据审核邮件创建或加入 SignPath 组织并设置多因素认证。在 SignPath 项目中关联 GitHub.com，按要求安装官方 GitHub App，只授权所需仓库。
 2. 依据 [SignPath GitHub 集成说明](https://docs.signpath.io/trusted-build-systems/github)，准备干净的 Windows 构建任务。锁定源码提交、下载来源和哈希，先上传未签名构建产物，再引用其 GitHub Artifact ID 提交签名。不要把个人电脑里生成的 EXE 当作 GitHub Actions 可验证产物。

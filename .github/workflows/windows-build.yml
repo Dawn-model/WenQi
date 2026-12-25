@@ -1,0 +1,74 @@
+name: WenQi Windows build (unsigned)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.16.0'
+          architecture: x64
+          package-manager-cache: false
+
+      - name: Prepare NSIS and Windows dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          if (!(Test-Path -LiteralPath $nsis)) {
+            choco install nsis --version=3.11 -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+          }
+          if (!(Test-Path -LiteralPath $nsis)) { throw 'NSIS not found' }
+          "MAKENSIS_EXE=$nsis" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          $tools = New-Item -ItemType Directory -Path 'release/desktop-tools' -Force
+          # desktop/build.cjs verifies SHA-256 before using each file.
+          $files = @{
+            'WebView2.zip' = 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3405.78/microsoft.web.webview2.1.0.3405.78.nupkg'
+            'MicrosoftEdgeWebView2RuntimeInstallerX64.exe' = 'https://go.microsoft.com/fwlink/?linkid=2124701'
+            'VC_redist.x64.exe' = 'https://aka.ms/vs/17/release/vc_redist.x64.exe'
+          }
+          foreach ($name in $files.Keys) {
+            curl.exe --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 480 -o (Join-Path $tools.FullName $name) $files[$name]
+            if ($LASTEXITCODE -ne 0) { throw "Download failed for $name" }
+          }
+      - name: Install locked dependencies
+        working-directory: client
+        run: npm.cmd ci --ignore-scripts --no-fund --no-audit --registry=https://registry.npmjs.org/ --replace-registry-host=always
+      - name: Fetch and verify offline models
+        working-directory: client
+        run: npm.cmd run models:setup
+      - name: Run tests
+        working-directory: client
+        run: npm.cmd test
+      - name: Build unsigned Windows installer
+        working-directory: client
+        run: npm.cmd run release:desktop
+      - name: Collect installer and checksum
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -Path 'release/build-*/Wenqi-Setup-*-x64.exe' -File)
+          if ($files.Count -ne 1) { throw 'Expected exactly one installer' }
+          $file = $files[0]
+          $dir = New-Item -ItemType Directory -Path 'artifacts'
+          Copy-Item -LiteralPath $file.FullName -Destination $dir.FullName
+          $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($file.Name)" | Set-Content -Encoding ascii -Path 'artifacts/SHA256SUMS.txt'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: WenQi-Windows-x64-unsigned
+          path: |
+            artifacts/Wenqi-Setup-*-x64.exe
+            artifacts/SHA256SUMS.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
