@@ -129,7 +129,30 @@ if (!desktop) {
   zip(dest);
 }
 if (portable) {
-  const { copy, dest } = stage("Win-x64");
+  const { copy, dest } = stage(
+    desktop
+      ? "Win-x64"
+      : "Portable-" +
+          JSON.parse(readFileSync("client/package.json", "utf8")).version +
+          "-x64",
+  );
+  if (!desktop) {
+    copy("PRIVACY.md");
+    copy("CODE_SIGNING.md");
+    writeFileSync(
+      join(dest, "使用说明.txt"),
+      "\ufeff" +
+        [
+          "文栖 · Windows x64 免安装版",
+          "1. 请先完整解压到自己可写的文件夹，保留所有文件及目录。请勿直接在 ZIP 中运行。",
+          "2. 双击启动文栖.cmd，自动打开浏览器。如果没有自动打开，请访问 http://127.0.0.1:17321/ 。",
+          "3. 在知识库新建文件夹并上传文献，回到新对话，勾选知识库。无模型即可离线检索。需要生成回答再到设置添加对话模型。",
+          "4. 结束使用请双击停止文栖.cmd。切换版本前先停止旧版，不要同时运行两份。",
+          "5. 个人资料保存在 local-data，请停止后备份。分享给他人时只转发原始 ZIP。",
+          "内置 Node.js 和两个检索模型，无需联网下载。测试版未签名，系统限制运行时请联系管理员。",
+        ].join("\r\n"),
+    );
+  }
   copy(process.execPath, "runtime/node.exe");
   for (const p of ["rank.json", "e5.json", "rank.onnx", "e5-int8.onnx"])
     copy("local-models/" + p);
@@ -146,6 +169,10 @@ if (portable) {
     "@napi-rs/canvas-win32-x64-msvc",
     "@huggingface/tokenizers",
     "onnxruntime-common",
+    "onnxruntime-web/package.json",
+    "onnxruntime-web/dist/ort.node.min.mjs",
+    "onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+    "onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
     "onnxruntime-node/package.json",
     "onnxruntime-node/dist",
     "onnxruntime-node/bin/napi-v6/win32/x64",

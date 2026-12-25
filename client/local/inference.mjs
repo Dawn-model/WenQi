@@ -1,24 +1,44 @@
-import * as ort from "onnxruntime-node";
 import { Tokenizer } from "@huggingface/tokenizers";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const sessions = new Map();
+// Some Windows machines lack the VC++ libraries required by the native binding.
+// Both backends read the exact same model files from disk.
+const backend = await import("onnxruntime-node")
+  .then((ort) => ({ ort, native: true }))
+  .catch(async (error) => {
+    if (
+      ![
+        "ERR_DLOPEN_FAILED",
+        "MODULE_NOT_FOUND",
+        "ERR_MODULE_NOT_FOUND",
+      ].includes(error.code)
+    )
+      throw error;
+    const ort = await import("onnxruntime-web");
+    ort.env.wasm.numThreads = 1;
+    return { ort, native: false };
+  });
+const { ort, native } = backend;
 const resource = (file) =>
   fileURLToPath(new URL("../../local-models/" + file, import.meta.url));
 async function load(name) {
   const json = JSON.parse(await readFile(resource(name + ".json"), "utf8"));
   const tokenizer = new Tokenizer(json, {});
+  const path = resource(name === "e5" ? "e5-int8.onnx" : "rank.onnx");
   const session = await ort.InferenceSession.create(
-    resource(name === "e5" ? "e5-int8.onnx" : "rank.onnx"),
-    {
-      executionProviders: ["cpu"],
-      intraOpNumThreads: 6,
-      interOpNumThreads: 1,
-      graphOptimizationLevel: "all",
-      enableCpuMemArena: false,
-      extra: { session: { "intra_op.allow_spinning": "0" } },
-    },
+    native ? path : await readFile(path),
+    native
+      ? {
+          executionProviders: ["cpu"],
+          intraOpNumThreads: 6,
+          interOpNumThreads: 1,
+          graphOptimizationLevel: "all",
+          enableCpuMemArena: false,
+          extra: { session: { "intra_op.allow_spinning": "0" } },
+        }
+      : { executionProviders: ["wasm"] },
   );
   return { session, tokenizer };
 }

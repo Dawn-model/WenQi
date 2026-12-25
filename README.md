@@ -1,5 +1,7 @@
 # 文栖 · WenQi
 
+**[下载 Windows x64 免安装版 · v1.4.1](https://github.com/Dawn-model/WenQi/releases/download/v1.4.1/Wenqi-Portable-1.4.1-x64.zip)**　全部解压 → 双击 `启动文栖.cmd` → 浏览器自动打开。已包含 Node.js、界面、运行依赖和两款检索模型，首次使用也可离线。
+
 **在电脑里找回读过的论文。** 把文献放进不同的知识库，用中文提问，点击结果里的文件名就能回到原文。只查资料时，无需填写 API Key。
 
 [Windows 发行页](https://github.com/Dawn-model/WenQi/releases) · [使用手册](./本地版使用说明.md) · [逐文件介绍](./docs/FILES.md) · [隐私说明](./PRIVACY.md) · [Code signing policy](./CODE_SIGNING.md)
@@ -23,7 +25,21 @@
 
 ## 安装与运行
 
-**Windows 桌面版**　适用于 Windows 10 / 11 x64，建议使用支持 AVX2 的处理器。在[发行页](https://github.com/Dawn-model/WenQi/releases)展开 **Assets**，选择以 `.exe` 结尾的安装程序。若暂未列出 EXE，请等首个发行版或使用下方源码方式。安装包包含本地模型和运行组件，安装说明见[桌面版指南](./desktop/安装与使用.txt)。首个测试包未签名，Windows 可能显示未知发布者。
+### Windows 免安装版（推荐）
+
+适用于 Windows 10 / 11 x64，建议使用支持 AVX2 的电脑。无需安装 Python、Node.js、Docker 或手动下载模型。
+
+1. 在 [v1.4.1 发行页](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1) 的 **Assets** 中选择 **Wenqi-Portable-1.4.1-x64.zip**。GitHub 的 **Source code** 和绿色 Code 菜单里的 **Download ZIP** 只包含源码。
+2. 右键选择「全部解压」，放到自己有写入权限的文件夹，例如 `D:\WenQi`。保留整个目录结构，不要只复制 CMD 文件或直接在压缩包中运行。
+3. 双击 **启动文栖.cmd**。脚本会校验本地模型并启动服务。若浏览器未自动打开，访问 [http://127.0.0.1:17321/](http://127.0.0.1:17321/)。每次只启动一个版本。
+4. 新建知识库 → 上传文献 → 新对话 → 勾选知识库。选择「无模型」即可离线查找原文。需要生成摘要时，在「设置 → 模型管理」添加对话 API，再从输入框左下角选中它。
+5. 关闭网页后服务仍在运行。双击 **停止文栖.cmd** 退出。下次仍从原目录启动，文献、设置和记录保存在 `local-data`。迁移前请先停止服务并备份该目录。对外分享请使用原始 ZIP。
+
+免安装版会在原生 ONNX 组件无法加载时自动尝试本地 WebAssembly，速度可能稍慢。若提示文件缺失，重新完整解压。可用 [SHA-256 校验值](https://github.com/Dawn-model/WenQi/releases/download/v1.4.1/Wenqi-Portable-1.4.1-x64.zip.sha256) 核对下载文件。测试版未签名，若设备安全策略禁止运行，请联系管理员。
+
+### 其他运行方式
+
+**Windows 独立窗口**　在[发行页](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1)下载 `Wenqi-Setup-1.4.1-x64.exe`，参见[桌面版指南](./desktop/安装与使用.txt)。桌面安装版与免安装版使用独立的数据目录。
 
 **源码方式**　安装 [Node.js 24 x64](https://nodejs.org/zh-cn/download)，解压源码，双击根目录的 `启动文栖.cmd`。首次联网安装依赖、下载并校验约 271 MB 的模型。之后可从 [127.0.0.1:17321](http://127.0.0.1:17321/) 打开。双击 `停止文栖.cmd` 退出本地服务。源码版与桌面版使用独立的数据目录。
 

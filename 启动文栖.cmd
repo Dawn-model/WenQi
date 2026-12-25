@@ -2,6 +2,10 @@
 setlocal
 chcp 65001 >nul
 cd /d "%~dp0client" || goto fail
+if exist "..\runtime\" if not exist "..\runtime\node.exe" (
+  echo 找不到内置运行环境，请重新完整解压免安装包。
+  goto fail
+)
 if exist "..\runtime\node.exe" (
   "..\runtime\node.exe" local\download-models.mjs --verify-only
   if errorlevel 1 echo 模型不完整，请重新解压分享包。仍可尝试 BM25 检索。
