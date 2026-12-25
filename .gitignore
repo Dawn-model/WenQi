@@ -1,0 +1,66 @@
+# Node.js
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+jspm_packages/
+
+# Build output
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python
+.venv/
+venv/
+**/.venv/
+**/venv/
+ai_chroma/
+__pycache__/
+*.pyc
+
+# Local environment files
+.env
+
+# Local runtime data
+upload/
+*.db
+*.db-journal
+/local-data/
+/local-models/
+/client/dist-local/
+/client/local/test-output/
+/release/
+/runtime/
+
+# Local documents, credentials and build material
+.env.*
+*.sqlite*
+*.pfx
+*.p12
+*.key
+*.pem
+*.onnx
+*.pdf
+*.zip
+*.exe
+*.dll
+*.docx
+*.xlsx
