@@ -99,6 +99,7 @@ if (!desktop) {
     "docs/RELEASING.md",
     "docs/home.png",
     "docs/search.png",
+    "docs/chat.png",
     "docs/library.png",
     "docs/retrieval.png",
     ".gitattributes",

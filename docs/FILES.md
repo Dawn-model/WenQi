@@ -1,6 +1,6 @@
 # 文栖文件导航
 
-[返回项目首页](../README.md) · 共 68 个版本控制文件。点击文件名查看源码或说明。运行时生成的文献库、模型权重和发行包不在此表中。
+[返回项目首页](../README.md) · 共 69 个版本控制文件。点击文件名查看源码或说明。运行时生成的文献库、模型权重和发行包不在此表中。
 
 ## 根目录
 
@@ -28,6 +28,7 @@
 | --- | --- |
 | [home.png](../docs/home.png) | 展示文栖桌面版的初始对话界面 |
 | [search.png](../docs/search.png) | 展示跨知识库检索中英文综述与原文定位 |
+| [chat.png](../docs/chat.png) | 展示接入对话模型 API 后的聊天界面 |
 | [library.png](../docs/library.png) | 展示文献列表、筛选和启用状态 |
 | [retrieval.png](../docs/retrieval.png) | 展示深色模式下的混合检索和本地模型配置 |
 | [RELEASING.md](../docs/RELEASING.md) | 逐步说明 GitHub 发行和 SignPath 申请流程 |
