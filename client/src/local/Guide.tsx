@@ -155,7 +155,7 @@ export function About() {
           <h2>文栖</h2>
           <p>本地文献助手</p>
         </div>
-        <span>v1.4.1</span>
+        <span>v1.4.2</span>
       </div>
       <dl>
         <div>

@@ -1,5 +1,7 @@
 # 文栖 Windows x64 构建
 
+只想安装文栖？[下载 Windows 安装包（.exe）](https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe)，双击后按向导安装。以下内容供需要自行编译源码的开发者使用。
+
 ## 对外分发与数字签名
 
 普通 `release:desktop` 命令生成未签名的测试包。打包时写入的公司名称不会使 Windows 识别发布者。对外直接分发 EXE 时，使用受 Windows 信任的代码签名证书。请勿随软件分发私钥或要求收件人信任自签名根证书。

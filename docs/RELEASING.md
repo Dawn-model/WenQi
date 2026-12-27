@@ -7,14 +7,14 @@
 按[桌面构建说明](../desktop/BUILD.md)生成 EXE。只分发与当前提交匹配、完成验证的构建。首次测试版允许明确标为未签名。申请 SignPath 时，项目须已按希望签名的形态发布，例如提供可下载的 Windows 安装程序。
 
 1. 用仓库所有者账号登录 GitHub，打开 [新建发行版](https://github.com/Dawn-model/WenQi/releases/new)。也可从仓库右侧 **Releases** 进入 **Draft a new release**。
-2. 在 **Choose a tag** 输入 `v1.4.1`，选 **Create new tag**。**Target** 指向生成安装包的提交。如果 main 自构建后未变，可以选 main。
-3. **Release title** 填 `文栖 v1.4.1 · Windows x64 公开测试版`。说明里写明功能、适用系统、安装方式、签名状态和校验值，并链接 [Code signing policy](../CODE_SIGNING.md)。
-4. 附件区只上传 Windows EXE 安装程序。GitHub 会自动提供该标签的源码。把对应的 SHA-256 和[安装指南](../desktop/安装与使用.txt)链接放入说明，核对首页的下载地址与版本。
+2. 在 **Choose a tag** 输入 `v1.4.2`，选 **Create new tag**。**Target** 指向生成安装包的提交。如果 main 自构建后未变，可以选 main。
+3. **Release title** 填 `文栖 v1.4.2 · Windows x64 公开测试版`。说明里写明功能、适用系统、安装方式、签名状态和校验值，并链接 [Code signing policy](../CODE_SIGNING.md)。
+4. 附件区只上传 Windows EXE 安装程序。GitHub 会自动提供该标签的源码。把对应的 SHA-256 和[安装指南](../desktop/安装与使用.txt)链接放入说明，让 README 的安装入口直达该版本的 EXE，源码入口使用同一标签的 `archive/refs/tags/v1.4.2.zip`。更换版本时同步更新两个链接。
 5. 测试阶段勾选 **Set as a pre-release**。先用 **Save draft** 核对文件名和标签，确认后点 **Publish release**。不要用相同标签替换内容不同的二进制文件。
-6. 用未登录窗口打开 [该版本页面](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1)，展开 **Assets**，重新下载 EXE，在下载文件所在目录的 PowerShell 里执行下方命令。比对结果、保留发行页链接。草稿不对外开放。
+6. 用未登录窗口打开 [该版本页面](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2)，展开 **Assets**，重新下载 EXE，在下载文件所在目录的 PowerShell 里执行下方命令。比对校验值。核对首页源码链接与 **Source code (zip)** 地址完全一致，解压后检查没有 `.cmd` 脚本。草稿不对外开放。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.2-x64.exe
 ```
 
 名称和按钮以 [GitHub 发行版文档](https://docs.github.com/zh/repositories/releasing-projects-on-github/managing-releases-in-a-repository) 为准。不要把 API Key、证书私钥、用户数据库或未授权文献放进附件。
@@ -27,7 +27,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
 - 所有参与发布的成员在 GitHub 和 SignPath 启用多因素认证。按实际团队列出提交、审查和批准人员，确认 [签名策略](../CODE_SIGNING.md) 描述准确。
 - 如实列明 [AI-chat-rag 上游来源](https://github.com/zhanghang2017/AI-chat-rag/tree/88660882bc5464bac5c7e7499cbac8a51c07dc3a)。文栖使用独立仓库并复用了部分代码。基金会对修改上游软件的构建有额外要求，涉及可见的 fork 关系、上游签名和分支来源。请先向基金会确认文栖的具体适用条件。
 - 披露打包的 WebView2、Visual C++ 运行库、Node.js、ONNX Runtime 和模型权重。向基金会确认系统库例外及第三方许可范围。不要申请用文栖的身份单独签署第三方二进制文件。
-- v1.4.1 发行附件在本地构建。申请前请核对下方自动构建记录。正式签名还需要接入 SignPath 并逐次批准签名申请。
+- v1.4.2 发行附件在本地构建。申请前请核对下方自动构建记录。正式签名还需要接入 SignPath 并逐次批准签名申请。
 
 ### 从源码自动构建 Windows 测试包
 
@@ -42,7 +42,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
 | 资料 | 内容 |
 | --- | --- |
 | 项目仓库 | https://github.com/Dawn-model/WenQi |
-| 公开发行链接 | https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1 （发布并验证后使用） |
+| 公开发行链接 | https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2 （发布并验证后使用） |
 | 许可证 | [MIT](../LICENSE)，第三方组件各自遵循上游许可 |
 | 联系人 | Dawn Wang，使用本人可收信的邮箱 |
 | 签名策略和隐私说明 | [CODE_SIGNING.md](../CODE_SIGNING.md) 和 [PRIVACY.md](../PRIVACY.md) |

@@ -1,21 +1,22 @@
-文栖 1.4.1  |  Windows 桌面版
+文栖 1.4.2  |  Windows 桌面版
 Dawn Wang  ·  共路Party
 
 一、安装
 
 适用于 Windows 10 / 11 x64，建议使用支持 AVX2 的电脑。建议预留 3 GB 空间，文献和索引另计。
-从 https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1 下载 Wenqi-Setup-1.4.1-x64.exe，双击打开。
+下载 Windows 安装包，双击打开。安装时无需下载或解压源码 ZIP。
+https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe
 按中文向导完成安装。以后可从桌面或开始菜单打开「文栖」。关闭主窗口即可退出。如果没有生成快捷方式，按 Win + R，粘贴 %LOCALAPPDATA%\Programs\Wenqi\Wenqi.exe 并回车。
 安装器会检测并按需安装微软 WebView2 和 Visual C++ 运行库。如果提示安装微软组件，请核对发布者。单位管理的电脑可能需要管理员许可。
 无需手动配置 Node.js、Python、Docker 或模型服务。安装包内已包含运行环境和本机模型。
 
 下载和运行提示
 
-文栖 v1.4.1 的公开安装包尚未签名。请确认下载来自上述发行页，并且你信任此来源。以下步骤只适用于“不常下载”或“无法识别的应用”提示。
+文栖 v1.4.2 的公开安装包尚未签名。请确认下载来自文栖官方发行页，并且你信任此来源。以下步骤只适用于“不常下载”或“无法识别的应用”提示。
 1. Edge 下载时，按 Ctrl + J，右键单击对应文件或点击旁边的「…」，选择「保留」→「显示更多」→「仍然保留」。
 2. 在下载目录打开 PowerShell，运行以下命令，核对下载文件的 SHA-256。
-   Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
-   公开发行文件的 SHA-256 为 8101b94cb3bb9d0193c4662bf93b32cd908a26b637d6d0eaf6e9b6f50584e7b6
+   Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.2-x64.exe
+   公开发行文件的 SHA-256 为 361d599eefc9878040320742ed4dc9b57556f6e9a4f7977c7c76d4a6d4b62c0c
 3. 双击 EXE 时若出现「Windows 已保护你的电脑」，点击「更多信息」，核对文件名后选择「仍要运行」。
 如检测到病毒、校验值不符或系统策略禁止运行，请停止安装。没有继续选项时，可联系设备管理员。
 
