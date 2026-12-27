@@ -1,17 +1,6 @@
-# 文栖 · 本地文献助手 v1.4.1
+# 文栖桌面版使用手册
 
-## Windows 桌面安装版
-
-下载 EXE（如为 ZIP 则先解压）并双击 `Wenqi-Setup-1.4.1-x64.exe`，按照向导安装。程序包含本地服务、模型和微软离线运行库安装程序。启动后在独立窗口使用，个人资料保存到 `%APPDATA%\WenqiDesktop\library`。安装版与源码版的数据目录相互独立。卸载会保留个人知识库，迁移和备份步骤见发行包内的《安装与使用》。下面的命令适用于源码和免安装版。
-
-## Windows 用户从这里开始
-
-请使用支持 AVX2 的 Windows 10 或 11 x64 电脑，先把整个压缩包解压到有写权限的目录，例如 `D:\Wenqi`。同一台电脑上一次只开一份文栖。升级或试用另一个目录前，请先在旧目录双击 **停止文栖.cmd**。
-
-- **Wenqi-Portable-1.4.1-x64.zip 免安装版**已打包 Node.js、依赖、界面和两个检索模型。完整解压，双击 **启动文栖.cmd**，无须 npm 或另行下载模型。若原生推理组件因缺少运行库无法加载，会自动尝试内置的 WebAssembly 组件。退出时双击 **停止文栖.cmd**。个人资料在解压目录的 local-data 中。
-- **Wenqi-Source.zip 或包含文栖的仓库源码**请先安装 [Node.js 24 x64](https://nodejs.org/zh-cn/download)，再双击根目录的 **启动文栖.cmd**。首次需联网安装 npm 依赖、构建界面并下载约 271 MB 模型。脚本先访问 Hugging Face，失败后尝试 hf-mirror.com，并校验每个文件的 SHA-256。已通过校验的文件会复用。运行中请保留命令窗口直到浏览器打开。
-- **下载不完整**时可先使用 BM25。停止服务，联网后重新启动源码版，或从免安装版复制整个 `local-models` 到源码版根目录，与 `client` 并列。若免安装版损坏请重新完整解压。不要复制其他用户的 `local-data`。
-- **检查安装**时进入「设置 → 模型管理」，分别测试向量和重排序分类下的本机模型。两项都可用后，点「检索设置 → 使用本机推荐配置 → 保存设置」。新用户没有预置文献，请先创建知识库并上传自己的资料。
+[下载安装](../desktop/安装与使用.txt) · [备份与隐私](../PRIVACY.md) · [返回首页](../README.md)
 
 ## 只需配置对话 API
 
@@ -21,10 +10,10 @@
 
 ## 第一次使用
 
-双击项目根目录里的 **启动文栖.cmd**，浏览器会打开 [文栖](http://127.0.0.1:17321/)。关掉网页后服务仍在运行。双击 **停止文栖.cmd** 可退出服务，已保存的模型会保留。
+从桌面打开文栖，先在「知识库」中新建文件夹并导入资料。
 
 1. 在对话框底部左侧选择「无模型」，点击旁边的知识库按钮，勾选一个或多个文件夹。输入「推荐几篇适合我阅读的综述」。按 Enter 发送，Shift + Enter 换行。
-2. 从回答下方的「相关文献」点击文件名。PDF 会在新标签页打开，链接带有匹配页码。点击「片段」可查看文内全文分段并继续搜索。
+2. 从回答下方的「相关文献」点击文件名。PDF 会在独立的阅读窗口中打开，链接带有匹配页码。点击「片段」可查看文内全文分段并继续搜索。
 3. 在同一对话中追问「第一篇介绍了哪些优化方法？」。左侧可以重新打开或删除历史对话。
 4. 点击左下角的设置齿轮，在「通用」切换深色模式，在「个人信息」和「阅读偏好」里填写研究主题、已有基础和希望阅读的语言。建议明确写出检索词，例如「检索增强生成、可靠性、RAG 评估」。离线模式按主题词匹配，启用模型后可进一步考虑背景和阅读目标。
 
@@ -67,31 +56,10 @@
 
 每个文件夹独立建立索引。输入框下方可多选文件夹，只检索所选范围内启用的文献。改变选库范围后，旧消息仍显示在原对话中，但不会作为本轮模型上下文。清空选择后，已选模型可以普通聊天。重新打开历史对话会恢复其最后一次使用的模型和选库范围，已删除的模型回退到无模型。
 
-进入文件夹后，在右上角选择「上传文献」，或直接把文件拖到页面。支持 PDF、DOCX、XLSX、TXT、Markdown（.md）和 CSV，每份不超过 100 MB。上传后自动入库，同一库内内容相同的文件会跳过。扫描版 PDF 请先做 OCR。Office 文档只提取文字，图表、公式和排版可能缺失。浏览器不支持预览的文件会下载。
+进入文件夹后，在右上角选择「上传文献」，或直接把文件拖到页面。支持 PDF、DOCX、XLSX、TXT、Markdown（.md）和 CSV，每份不超过 100 MB。上传后自动入库，同一库内内容相同的文件会跳过。扫描版 PDF 请先做 OCR。Office 文档只提取文字，图表、公式和排版可能缺失。无法预览的文档可下载后用对应软件打开。
 
 「知识库」里可以按文件名或正文关键词搜索、按文件类型和状态筛选、单独查看综述、停用或启用文件。点击文件名查看详情，可修正自动识别的综述标记。停用后文件不参与新检索。删除只移除库内副本和检索索引，原始文件保持不变。既有聊天和摘录需单独删除。
 
-本机数据保存在 `local-data/library.sqlite`。先停止服务，再复制整个 `local-data` 目录备份。该数据库包含文献副本、片段、设置和会话。除 API Key 外，其余数据未加密。服务仅监听 127.0.0.1，适合个人电脑单用户使用，本机其他进程也能访问。请勿公开端口或提交数据库。
+## 内置模型与许可
 
-## 技术与维护
-
-本地模式基于 [AI-chat-rag](https://github.com/zhanghang2017/AI-chat-rag) 的 8866088 版本，复用 React 对话请求、会话管理、SSE 流式消息和 Markdown 组件。原仓库中的三服务入口与本地版数据独立，文栖的独立发行包仅包含本地版。本地版使用 Node.js、SQLite FTS5 和 BM25，结合中文双字切分、中英文同义词、标题和阅读偏好排序。可用向量模型计算余弦相似度，或用 RRF 融合两路排名，再由重排序模型评估候选文献。检索和综述分类可能有误，引用请核对原文。
-
-在项目的 `client` 目录中使用 Node.js 24.16 或兼容的新版本运行以下命令。
-
-```powershell
-npm.cmd ci --ignore-scripts
-node local/download-models.mjs
-npm.cmd run build:local
-npm.cmd run start:local
-```
-
-四个权重及分词文件位于项目的 `local-models` 目录，合计约 271 MB，未加入 Git。迁移到新电脑时可复制该目录，或用上述下载命令恢复，脚本会校验 SHA-256。E5 使用 [Xenova 的 INT8 导出](https://huggingface.co/Xenova/multilingual-e5-small/tree/main/onnx)（MIT），mMARCO 使用 [cross-encoder 的 AVX2 量化版本](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main/onnx)（Apache-2.0）。输入按模型上限截取至 512 个 token。运行 `node local/index-local.mjs` 可以在本机预先建立所有启用文献的 E5 向量缓存。
-
-前台运行时按 Ctrl+C 退出。修改前端后重新构建，修改服务后重新启动。通过 `npm.cmd run test:local` 验证文件解析、检索、密钥处理和本机模拟模型。安装 Chrome 和两款内置模型后，可运行 `node local/ui-check.mjs` 用合成的示例文献在独立数据库上验证界面，并在 `client/local/test-output` 生成截图。命令行批量导入指定目录顶层 PDF 可用 `node local/import.mjs "文件夹路径" "知识库名称"`。
-
-## 给项目维护者
-
-在完整源码的 `client` 目录中运行 `npm.cmd run release:local`，生成 `release/build-随机名` 下的免安装 ZIP 和源码 ZIP。打包需要本机已安装四个模型文件、依赖以及官方 Windows x64 Node.js 24.16.0。若仅要源码 ZIP，可运行 `node local/release.mjs --source-only`。打包脚本按清单收集发行文件。仅分享生成的 ZIP，勿直接压缩已使用的项目目录。Git 不收录个人数据、下载的权重或发布包。可把免安装 ZIP 作为 GitHub Release 附件，源码用户通过启动脚本下载模型。
-
-本地版分发沿用上游 LICENSE。Multilingual E5 Small 的 MIT、mMARCO MiniLM 的 Apache 2.0、Node.js 和 ONNX Runtime 的许可及声明见 `client/local/licenses`，打包的依赖另附对应许可。
+文栖使用 [Multilingual E5 Small 的 INT8 导出](https://huggingface.co/Xenova/multilingual-e5-small/tree/main/onnx)和 [mMARCO MiniLM 的 AVX2 量化版本](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main/onnx)。模型及运行库许可见[第三方声明](../client/local/licenses/)。

@@ -52,7 +52,7 @@ fs.mkdirSync(app);
 for (const file of ["client", "local-models", "runtime", "licenses", "LICENSE"])
   fs.cpSync(join(source, file), join(app, file), {
     recursive: true,
-    filter: (f) => !/(?:test|control|download-models)\.mjs$/.test(f),
+    filter: (f) => !/(?:test|download-models)\.mjs$/.test(f),
   });
 fs.copyFileSync(join(lib, "LICENSE.txt"), join(app, "licenses/WebView2.txt"));
 fs.copyFileSync(

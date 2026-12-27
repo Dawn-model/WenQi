@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { createServer } from "node:http";
 import { once } from "node:events";
+import { randomUUID } from "node:crypto";
 
 const dir = fileURLToPath(new URL("./test-output/", import.meta.url));
 mkdirSync(dir, { recursive: true });
@@ -71,20 +72,34 @@ const mock = createServer(async (req, res) => {
 });
 mock.listen(0, "127.0.0.1");
 await once(mock, "listening");
+const sessionKey = randomUUID();
 const server = spawn(process.execPath, ["local/server.mjs"], {
-  env: { ...process.env, LIBRARY_PORT: "17326", LIBRARY_HOME: dir },
-  stdio: "inherit",
+  env: {
+    ...process.env,
+    LIBRARY_PORT: "0",
+    LIBRARY_HOME: dir,
+    WENQI_SESSION: sessionKey,
+  },
+  stdio: ["pipe", "pipe", "inherit"],
   windowsHide: true,
 });
-const origin = "http://127.0.0.1:17326";
 let browser;
 try {
+  const [ready] = await once(server.stdout, "data", {
+    signal: AbortSignal.timeout(15000),
+  });
+  const origin = String(ready).trim();
+  assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+  assert.equal((await fetch(origin)).status, 403);
   browser = await chromium.launch({
     channel: "chrome",
     headless: true,
     args: ["--disable-background-networking"],
   });
-  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const p = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    extraHTTPHeaders: { "X-Wenqi-Session": sessionKey },
+  });
   p.setDefaultTimeout(16000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -368,7 +383,9 @@ try {
 } finally {
   await browser?.close();
   mock.close();
-  server.kill();
+  server.stdin.end();
+  if (server.exitCode === null)
+    await once(server, "exit", { signal: AbortSignal.timeout(5000) });
   await delay(300);
   for (const suffix of ["", "-wal", "-shm"]) {
     try {

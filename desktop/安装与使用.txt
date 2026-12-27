@@ -4,10 +4,20 @@ Dawn Wang  ·  共路Party
 一、安装
 
 适用于 Windows 10 / 11 x64，建议使用支持 AVX2 的电脑。建议预留 3 GB 空间，文献和索引另计。
-如下载的是 ZIP 文件，先右键选择「全部解压」。双击 Wenqi-Setup-1.4.1-x64.exe。
+从 https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1 下载 Wenqi-Setup-1.4.1-x64.exe，双击打开。
 按中文向导完成安装。以后可从桌面或开始菜单打开「文栖」。关闭主窗口即可退出。如果没有生成快捷方式，按 Win + R，粘贴 %LOCALAPPDATA%\Programs\Wenqi\Wenqi.exe 并回车。
 安装器会检测并按需安装微软 WebView2 和 Visual C++ 运行库。如果提示安装微软组件，请核对发布者。单位管理的电脑可能需要管理员许可。
 无需手动配置 Node.js、Python、Docker 或模型服务。安装包内已包含运行环境和本机模型。
+
+下载和运行提示
+
+文栖 v1.4.1 的公开安装包尚未签名。请确认下载来自上述发行页，并且你信任此来源。以下步骤只适用于“不常下载”或“无法识别的应用”提示。
+1. Edge 下载时，按 Ctrl + J，右键单击对应文件或点击旁边的「…」，选择「保留」→「显示更多」→「仍然保留」。
+2. 在下载目录打开 PowerShell，运行以下命令，核对下载文件的 SHA-256。
+   Get-FileHash -Algorithm SHA256 -LiteralPath .\Wenqi-Setup-1.4.1-x64.exe
+   公开发行文件的 SHA-256 为 8101b94cb3bb9d0193c4662bf93b32cd908a26b637d6d0eaf6e9b6f50584e7b6
+3. 双击 EXE 时若出现「Windows 已保护你的电脑」，点击「更多信息」，核对文件名后选择「仍要运行」。
+如检测到病毒、校验值不符或系统策略禁止运行，请停止安装。没有继续选项时，可联系设备管理员。
 
 二、第一次离线检索
 
@@ -27,11 +37,9 @@ Dawn Wang  ·  共路Party
 
 四、迁移、备份与卸载
 
-安装版与之前的网页、免安装版使用独立的资料目录。首次打开为空库。此安装包不含开发者的文献、个人配置、聊天记录或密钥。
 桌面版的数据目录为 %APPDATA%\WenqiDesktop\library。将路径粘贴到文件资源管理器地址栏即可访问。备份前请完全退出文栖，复制整个 library 文件夹。备份含文献和对话，请妥善保管。
 从旧版迁移时，请先停掉旧服务并退出桌面版。先分别备份旧版 local-data 及新版 library。仅在新版尚无需要保留的数据时，才把旧版 local-data 中的全部数据库文件复制到新版 library 内。两边已有资料时请通过上传导入，直接覆盖不会合并记录。换电脑或 Windows 账户后请重新填写密钥。
 在 Windows「设置 → 应用」中找到「文栖」即可卸载。也可直接运行 %LOCALAPPDATA%\Programs\Wenqi\Uninstall.exe。卸载保留个人资料和设置。
-请核对安装包的数字签名与从独立可信渠道取得的 SHA-256。未签名测试包的发布者身份无法验证，SmartScreen 可能显示「发布者未知」。若来源不明、文件校验不符或设备策略阻止安装，请停止安装并联系发布者或管理员。安装包内微软组件的签名仅适用于这些组件。
 
 联系开发者  wdcchen@163.com
 GitHub      https://github.com/Dawn-model

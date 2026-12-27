@@ -5,10 +5,9 @@
   "type": "module",
   "scripts": {
     "build:local": "tsc --noEmit && vite build --config vite.local.ts",
-    "start:local": "node local/server.mjs",
     "test:local": "node --test local/test.mjs",
     "models:setup": "node local/download-models.mjs",
-    "release:local": "npm run build:local && node local/release.mjs",
+    "release:source": "node local/release.mjs --source-only",
     "release:desktop": "npm run build:local && node local/release.mjs --desktop",
     "release:desktop:signed": "npm run build:local && node local/release.mjs --desktop --signed",
     "build": "npm run build:local",

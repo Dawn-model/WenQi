@@ -9,7 +9,7 @@
 1. 用仓库所有者账号登录 GitHub，打开 [新建发行版](https://github.com/Dawn-model/WenQi/releases/new)。也可从仓库右侧 **Releases** 进入 **Draft a new release**。
 2. 在 **Choose a tag** 输入 `v1.4.1`，选 **Create new tag**。**Target** 指向生成安装包的提交。如果 main 自构建后未变，可以选 main。
 3. **Release title** 填 `文栖 v1.4.1 · Windows x64 公开测试版`。说明里写明功能、适用系统、安装方式、签名状态和校验值，并链接 [Code signing policy](../CODE_SIGNING.md)。
-4. 将安装程序、SHA256SUMS.txt 和安装与使用.txt 拖到附件区。等待每个附件上传完成。GitHub 会提供源码下载，不要上传本地工程目录或整个构建目录。
+4. 附件区只上传 Windows EXE 安装程序。GitHub 会自动提供该标签的源码。把对应的 SHA-256 和[安装指南](../desktop/安装与使用.txt)链接放入说明，核对首页的下载地址与版本。
 5. 测试阶段勾选 **Set as a pre-release**。先用 **Save draft** 核对文件名和标签，确认后点 **Publish release**。不要用相同标签替换内容不同的二进制文件。
 6. 用未登录窗口打开 [该版本页面](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1)，展开 **Assets**，重新下载 EXE，在下载文件所在目录的 PowerShell 里执行下方命令。比对结果、保留发行页链接。草稿不对外开放。
 

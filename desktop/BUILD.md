@@ -20,7 +20,15 @@
 
 ## 构建环境
 
-在 Windows 10/11 x64 上安装 Node.js 24.16.0 x64，运行本地版初始化脚本准备 npm 依赖及两个模型。构建需要 Windows 的 .NET Framework 4.x 编译器、tar.exe 和 NSIS Unicode 3。脚本默认读取 electron-builder 中的 NSIS 3.0.4.1 工具缓存，也可以通过 MAKENSIS_EXE 指向 makensis.exe。
+在 Windows 10/11 x64 上安装 Node.js 24.16.0 x64。构建需要 Windows 的 .NET Framework 4.x 编译器、tar.exe 和 NSIS Unicode 3。脚本默认读取 electron-builder 中的 NSIS 3.0.4.1 工具缓存，也可以通过 MAKENSIS_EXE 指向 makensis.exe。
+
+在项目根目录打开 PowerShell，按锁文件安装依赖、校验模型并运行测试。
+
+```powershell
+npm.cmd --prefix client ci --ignore-scripts --no-audit --no-fund
+npm.cmd --prefix client run models:setup
+npm.cmd --prefix client test
+```
 
 在根目录建立 release/desktop-tools，放入三个上游文件。下载文件须与 desktop/build.cjs 固定的 SHA-256 一致。微软的运行库链接可能更新，如需升级请核对数字签名、版本和哈希并重新测试。
 
@@ -28,4 +36,6 @@
 - [WebView2 x64 离线运行库](https://go.microsoft.com/fwlink/?linkid=2124701) 保存为 MicrosoftEdgeWebView2RuntimeInstallerX64.exe。
 - [Visual C++ x64 运行库](https://aka.ms/vs/17/release/vc_redist.x64.exe) 保存为 VC_redist.x64.exe。
 
-在 client 目录执行 `npm.cmd run release:desktop`。交付文件在 release/build-随机名 目录。构建使用允许清单，不收录源库的 local-data。用于验证的测试窗口可在单独的暂存目录编译 Wenqi.cs 与 Smoke.cs，并定义 SMOKE 条件符号。发布时不包含 Smoke.cs，也不定义该符号。
+回到项目根目录，运行 `npm.cmd --prefix client run release:desktop`。安装程序位于 `release/build-随机名/Wenqi-Setup-版本号-x64.exe`。桌面窗口负责启动与结束检索服务。验证窗口可在单独的暂存目录编译 Wenqi.cs 与 Smoke.cs，并定义 SMOKE 条件符号。发布时不包含 Smoke.cs，也不定义该符号。
+
+需要归档开发源码时，执行 `npm.cmd --prefix client run release:source`。归档仅含源文件和文档。

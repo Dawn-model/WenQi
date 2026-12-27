@@ -25,9 +25,11 @@ import {
   prepareLocal,
 } from "./model.mjs";
 
-prepareLocal();
-const port = Number(process.env.LIBRARY_PORT || 17321);
 const desktopKey = process.env.WENQI_SESSION;
+if (!desktopKey || !process.env.LIBRARY_HOME)
+  throw Error("请通过文栖桌面客户端启动服务");
+prepareLocal();
+const port = Number(process.env.LIBRARY_PORT || 0);
 let host = "127.0.0.1:" + port;
 let origin = "http://" + host;
 const types = {
@@ -93,7 +95,7 @@ const server = createServer(async (req, res) => {
   try {
     const method = req.method;
     if (
-      (desktopKey && req.headers["x-wenqi-session"] !== desktopKey) ||
+      req.headers["x-wenqi-session"] !== desktopKey ||
       req.headers.host !== host ||
       (req.headers.origin && req.headers.origin !== origin) ||
       (["cross-site", "same-site"].includes(req.headers["sec-fetch-site"]) &&
@@ -116,15 +118,6 @@ const server = createServer(async (req, res) => {
       );
       res.writeHead(200, { "Content-Type": types[file.split(".").pop()] });
       return res.end(body);
-    }
-    if (p === "/v1/health") return json({ app: "paper-local", ready: true });
-    if (!desktopKey && p === "/v1/stop" && method === "POST") {
-      if (busy.size || importing) return json("还有任务运行，请稍后再试", 409);
-      json({ ok: true });
-      server.close(() => {
-        db.close();
-      });
-      return;
     }
     if (p === "/v1/files" && method === "GET") return json(files());
     if (p === "/v1/files" && method === "POST") {
@@ -296,7 +289,7 @@ const server = createServer(async (req, res) => {
   }
 });
 server.on("error", (e) => {
-  if (desktopKey && e.code === "EADDRINUSE" && port !== 0) {
+  if (e.code === "EADDRINUSE" && port !== 0) {
     server.listen(0, "127.0.0.1");
     return;
   }
@@ -305,16 +298,11 @@ server.on("error", (e) => {
   );
   process.exitCode = 1;
 });
-if (desktopKey) {
-  // The desktop window owns the other end of this pipe.
-  process.stdin.once("end", () => process.exit(0));
-  process.stdin.resume();
-}
+// The desktop window owns the other end of this pipe.
+process.stdin.once("end", () => process.exit(0));
+process.stdin.resume();
 server.listen(port, "127.0.0.1", () => {
   host = "127.0.0.1:" + server.address().port;
   origin = "http://" + host;
-  if (desktopKey) return console.log(origin);
-  console.log(
-    "文栖 · 本地文献助手  " + origin + "\n关闭此窗口或按 Ctrl+C 停止服务。",
-  );
+  console.log(origin);
 });

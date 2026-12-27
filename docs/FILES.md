@@ -1,6 +1,6 @@
 # 文栖文件导航
 
-[返回项目首页](../README.md) · 共 69 个版本控制文件。点击文件名查看源码或说明。运行时生成的文献库、模型权重和发行包不在此表中。
+[返回项目首页](../README.md) · 共 65 个版本控制文件。点击文件名查看源码或说明。运行时生成的文献库、模型权重和发行包不在此表中。
 
 ## 根目录
 
@@ -10,9 +10,6 @@
 | [LICENSE](../LICENSE) | 保留原项目的 MIT 授权和版权声明 |
 | [.gitignore](../.gitignore) | 排除本地知识库、模型、密钥和构建产物 |
 | [.gitattributes](../.gitattributes) | 统一源码和 Windows 启动脚本的换行格式 |
-| [启动文栖.cmd](../启动文栖.cmd) | 在 Windows 上准备环境并打开本地网页版 |
-| [停止文栖.cmd](../停止文栖.cmd) | 关闭正在运行的本地网页版服务 |
-| [本地版使用说明.md](../本地版使用说明.md) | 说明文献导入、模型配置、备份和维护 |
 | [CODE_SIGNING.md](../CODE_SIGNING.md) | 说明签名状态、审批角色和第三方组件边界 |
 | [PRIVACY.md](../PRIVACY.md) | 说明文献和密钥的存储位置及对外传输范围 |
 
@@ -31,6 +28,7 @@
 | [chat.png](../docs/chat.png) | 展示接入对话模型 API 后的聊天界面 |
 | [library.png](../docs/library.png) | 展示文献列表、筛选和启用状态 |
 | [retrieval.png](../docs/retrieval.png) | 展示深色模式下的混合检索和本地模型配置 |
+| [usage.md](../docs/usage.md) | 介绍文献管理、模型配置、检索与阅读方法 |
 | [RELEASING.md](../docs/RELEASING.md) | 逐步说明 GitHub 发行和 SignPath 申请流程 |
 | [FILES.md](../docs/FILES.md) | 按目录列出每个文件的用途和源码链接 |
 
@@ -52,7 +50,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [local.html](../client/local.html) | 加载本地网页应用的入口页面 |
+| [local.html](../client/local.html) | 加载桌面窗口内的 WebView2 界面 |
 | [package.json](../client/package.json) | 声明项目版本、依赖和构建命令 |
 | [package-lock.json](../client/package-lock.json) | 锁定依赖版本和下载完整性信息 |
 | [postcss.config.cjs](../client/postcss.config.cjs) | 配置 CSS 处理和浏览器前缀 |
@@ -64,7 +62,6 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [control.mjs](../client/local/control.mjs) | 启动、探测和停止本机网页服务 |
 | [download-models.mjs](../client/local/download-models.mjs) | 下载两个检索模型和分词器并校验文件 |
 | [extract.mjs](../client/local/extract.mjs) | 在工作线程中解析 PDF、Office 和文本 |
 | [hybrid.mjs](../client/local/hybrid.mjs) | 缓存向量、融合检索排名并调用重排序 |
@@ -73,10 +70,9 @@
 | [inference.mjs](../client/local/inference.mjs) | 在 CPU 上运行 E5 和 MiniLM 量化模型 |
 | [library.mjs](../client/local/library.mjs) | 管理 SQLite 文献、文件夹、索引和数据迁移 |
 | [model.mjs](../client/local/model.mjs) | 管理模型配置、密钥保护、检索规划和回答生成 |
-| [release.mjs](../client/local/release.mjs) | 按文件清单构建源码包、免安装包和桌面版 |
+| [release.mjs](../client/local/release.mjs) | 按文件清单构建 Windows EXE 或归档桌面端源码 |
 | [search.mjs](../client/local/search.mjs) | 实现中文分词、BM25 排序、综述筛选与追问 |
 | [server.mjs](../client/local/server.mjs) | 提供本机 HTTP 接口、原文读取和流式对话 |
-| [setup.mjs](../client/local/setup.mjs) | 检查依赖变化并准备首次启动所需的文件 |
 | [test.mjs](../client/local/test.mjs) | 自动测试解析、知识库隔离、检索、缓存和回退 |
 | [ui-check.mjs](../client/local/ui-check.mjs) | 用合成文献和模拟接口验证桌面与手机布局 |
 
