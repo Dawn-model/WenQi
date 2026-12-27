@@ -1,12 +1,13 @@
 <h1 align="center">文栖 · WenQi</h1>
 
 <p align="center">
-  <strong>用中文找回读过的论文，点开就能回到原文。</strong><br>
-  Windows 本地文献助手，支持离线检索、跨库查找和文献对话。
+  <strong> Windows 本地文献助手</strong><br>
+  支持离线检索、跨库查找和文献对话。
+ 
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dawn-model/WenQi/releases/download/v1.4.1/Wenqi-Setup-1.4.1-x64.exe"><strong>下载 Windows 安装包 ↓</strong></a>
+  <a href="https://github.com/Dawn-model/WenQi/releases/download/v1.4.1/Wenqi-Setup-1.4.1-x64.exe"><strong>下载 Windows 安装包 </strong></a>
   &nbsp; · &nbsp; <a href="#安装与使用">安装与使用</a>
   &nbsp; · &nbsp; <a href="https://github.com/Dawn-model/WenQi/releases/tag/v1.4.1">v1.4.1</a>
 </p>
@@ -69,5 +70,5 @@ v1.4.1 安装包尚未签名。仅当文件来自[文栖官方发行页](https:/
 
 <p align="center">
   <a href="./docs/usage.md">使用指南</a> · <a href="./PRIVACY.md">隐私说明</a> · <a href="./desktop/BUILD.md">构建 EXE</a> · <a href="https://github.com/Dawn-model/WenQi/archive/refs/heads/main.zip">下载源码</a><br>
-  <a href="https://github.com/Dawn-model">Dawn Wang</a> · 共路Party &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
+  Dawn Wang · 共路Party &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
 </p>
