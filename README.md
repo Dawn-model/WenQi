@@ -6,13 +6,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dawn-model/WenQi/releases/download/v1.4.2-r1/Wenqi-Setup-1.4.2-x64.exe"><strong>下载 Windows 安装包（.exe）</strong></a>
-  &nbsp; · &nbsp; <a href="#安装与使用">安装与使用</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2-r1">v1.4.2</a><br>
-  <sub>Windows 10 / 11 x64　·　双击 EXE 即可安装，无需下载源码</sub>
-</p>
-
-<p align="center">
   <a href="./docs/search.png"><img src="./docs/search.png" width="650" alt="文栖在两个知识库中找到中英文综述，显示原文片段、文件名和页码"></a>
 </p>
 
