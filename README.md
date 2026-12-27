@@ -72,9 +72,7 @@ v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https:/
 
 ## 开发预览
 
-1. 在 Windows 上安装 Node.js 24 x64，下载并解压[源码 ZIP](https://github.com/Dawn-model/WenQi/archive/refs/tags/v1.4.2-r1.zip)。
-2. 在解压后的项目根目录打开终端，运行 `npm run dev`。首次启动会联网准备依赖并打开「文栖 · 开发预览」。
-3. 修改 [main.tsx](./client/src/local/main.tsx) 中的「今天想读点什么？」，按 **Ctrl + S** 即可看到变化。关闭窗口即可退出。
+在解压后的项目根目录打开终端，运行 `npm run dev`。
 
 ---
 
