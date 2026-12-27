@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe"><strong>下载 Windows 安装包（.exe）</strong></a>
+  <a href="https://github.com/Dawn-model/WenQi/releases/download/v1.4.2-r1/Wenqi-Setup-1.4.2-x64.exe"><strong>下载 Windows 安装包（.exe）</strong></a>
   &nbsp; · &nbsp; <a href="#安装与使用">安装与使用</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2">v1.4.2</a><br>
+  &nbsp; · &nbsp; <a href="https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2-r1">v1.4.2</a><br>
   <sub>Windows 10 / 11 x64　·　双击 EXE 即可安装，无需下载源码</sub>
 </p>
 
@@ -46,14 +46,14 @@
 
 ## 安装与使用
 
-1. **下载**　点击 [Wenqi-Setup-1.4.2-x64.exe](https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe)。如果已经下载了 ZIP，直接点这里获取安装包，源码里不含 EXE。
+1. **下载**　点击 [Wenqi-Setup-1.4.2-x64.exe](https://github.com/Dawn-model/WenQi/releases/download/v1.4.2-r1/Wenqi-Setup-1.4.2-x64.exe)。如果已经下载了 ZIP，直接点这里获取安装包，源码里不含 EXE。
 2. **安装**　双击下载的 EXE，按中文向导完成安装。运行环境和离线检索模型已包含在内。
 3. **启动**　从桌面或开始菜单打开「文栖」。
 
 <details>
 <summary><strong>下载或安装时遇到「不常下载」或「Windows 已保护你的电脑」？</strong></summary>
 
-v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2)、你信任该来源，且提示仅涉及下载次数少或应用无法识别时，才按对应步骤继续。
+v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https://github.com/Dawn-model/WenQi/releases/tag/v1.4.2-r1)、你信任该来源，且提示仅涉及下载次数少或应用无法识别时，才按对应步骤继续。
 
 - **Edge 下载时**　按 <kbd>Ctrl</kbd> + <kbd>J</kbd> 打开下载列表。右键单击安装包或点文件旁的「…」，选择「保留」→「显示更多」→「仍然保留」。
 - **双击 EXE 后**　如果 Windows 显示「Windows 已保护你的电脑」，点击「更多信息」，核对应用名称后选择「仍要运行」。
@@ -70,10 +70,16 @@ v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https:/
 2. **查找原文**　回到「新对话」，在输入框左下角选择知识库，保留「无模型」即可离线提问。
 3. **对话阅读**　需要总结或比较论文时，在「设置 → 模型管理」添加对话模型 API，再从输入框左下角选中它。
 
+## 开发预览
+
+1. 在 Windows 上安装 Node.js 24 x64，下载并解压[源码 ZIP](https://github.com/Dawn-model/WenQi/archive/refs/tags/v1.4.2-r1.zip)。
+2. 在解压后的项目根目录打开终端，运行 `npm run dev`。首次启动会联网准备依赖并打开「文栖 · 开发预览」。
+3. 修改 [main.tsx](./client/src/local/main.tsx) 中的「今天想读点什么？」，按 **Ctrl + S** 即可看到变化。关闭窗口即可退出。
+
 ---
 
 <p align="center">
   <a href="./docs/usage.md">使用指南</a> · <a href="./PRIVACY.md">隐私说明</a><br>
-  开发者　<a href="https://github.com/Dawn-model/WenQi/archive/refs/tags/v1.4.2.zip">v1.4.2 源码 ZIP（不含安装包）</a> · <a href="./desktop/BUILD.md">从源码构建 EXE</a><br>
+  <a href="./docs/FILES.md">源码导航</a> · <a href="./desktop/BUILD.md">构建指南</a><br>
   Dawn Wang · 共路Party &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
 </p>

@@ -81,12 +81,15 @@ if (sourceOnly) {
   const { copy, dest } = stage("Source");
   for (const p of [
     ".gitignore",
+    "package.json",
+    "desktop/dev.cjs",
+    "client/local/dev.mjs",
+    "client/local/dev.test.mjs",
     "CODE_SIGNING.md",
     "PRIVACY.md",
     "docs/FILES.md",
     "docs/usage.md",
     "docs/RELEASING.md",
-    "docs/home.png",
     "docs/search.png",
     "docs/chat.png",
     "docs/library.png",

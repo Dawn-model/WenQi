@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef } from "react";
-import { createRoot } from "react-dom/client";
 import {
   BookOpen,
   Library,
@@ -29,13 +28,12 @@ import ChatMarkdown from "../components/chat/ChatMarkdown";
 import {
   Detail,
   Preferences,
-  original,
-  write,
   type Tab,
   type Folder,
   type Doc,
   type Settings,
 } from "./Panels";
+import { original, write } from "./documentUtils";
 import { LibraryView, Pickers } from "./Library";
 import { modelHelp, noChat } from "./modelHelp";
 import "./styles.css";
@@ -49,7 +47,7 @@ function selection(folders: Folder[], stored: string | null) {
     return [];
   }
 }
-function App() {
+export default function App() {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [settings, configure] = useState<Settings>();
   const [library, showLibrary] = useState(false);
@@ -585,5 +583,3 @@ function App() {
     </div>
   );
 }
-
-createRoot(document.getElementById("root")!).render(<App />);

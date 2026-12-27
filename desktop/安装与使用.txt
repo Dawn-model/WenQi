@@ -5,7 +5,7 @@ Dawn Wang  ·  共路Party
 
 适用于 Windows 10 / 11 x64，建议使用支持 AVX2 的电脑。建议预留 3 GB 空间，文献和索引另计。
 下载 Windows 安装包，双击打开。安装时无需下载或解压源码 ZIP。
-https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe
+https://github.com/Dawn-model/WenQi/releases/download/v1.4.2-r1/Wenqi-Setup-1.4.2-x64.exe
 按中文向导完成安装。以后可从桌面或开始菜单打开「文栖」。关闭主窗口即可退出。如果没有生成快捷方式，按 Win + R，粘贴 %LOCALAPPDATA%\Programs\Wenqi\Wenqi.exe 并回车。
 安装器会检测并按需安装微软 WebView2 和 Visual C++ 运行库。如果提示安装微软组件，请核对发布者。单位管理的电脑可能需要管理员许可。
 无需手动配置 Node.js、Python、Docker 或模型服务。安装包内已包含运行环境和本机模型。

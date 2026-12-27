@@ -1,15 +1,16 @@
 # 文栖文件导航
 
-[返回项目首页](../README.md) · 共 65 个版本控制文件。点击文件名查看源码或说明。运行时生成的文献库、模型权重和发行包不在此表中。
+[返回项目首页](../README.md) · [开发预览](../desktop/BUILD.md#开发预览) · 共 69 个源码和文档文件。运行时生成的文献库、模型权重和发行包不在此表中。
 
 ## 根目录
 
 | 文件 | 用途 |
 | --- | --- |
 | [README.md](../README.md) | 文栖的功能、下载入口和首次使用指南 |
+| [package.json](../package.json) | 在项目根目录运行 npm run dev 开发预览和 npm run dev:test 测试 |
 | [LICENSE](../LICENSE) | 保留原项目的 MIT 授权和版权声明 |
 | [.gitignore](../.gitignore) | 排除本地知识库、模型、密钥和构建产物 |
-| [.gitattributes](../.gitattributes) | 统一源码和 Windows 启动脚本的换行格式 |
+| [.gitattributes](../.gitattributes) | 统一 .mjs 文件的换行格式 |
 | [CODE_SIGNING.md](../CODE_SIGNING.md) | 说明签名状态、审批角色和第三方组件边界 |
 | [PRIVACY.md](../PRIVACY.md) | 说明文献和密钥的存储位置及对外传输范围 |
 
@@ -23,13 +24,12 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [home.png](../docs/home.png) | 展示文栖桌面版的初始对话界面 |
 | [search.png](../docs/search.png) | 展示跨知识库检索中英文综述与原文定位 |
 | [chat.png](../docs/chat.png) | 展示接入对话模型 API 后的聊天界面 |
 | [library.png](../docs/library.png) | 展示文献列表、筛选和启用状态 |
 | [retrieval.png](../docs/retrieval.png) | 展示深色模式下的混合检索和本地模型配置 |
 | [usage.md](../docs/usage.md) | 介绍文献管理、模型配置、检索与阅读方法 |
-| [RELEASING.md](../docs/RELEASING.md) | 逐步说明 GitHub 发行和 SignPath 申请流程 |
+| [RELEASING.md](../docs/RELEASING.md) | 说明 Windows 构建、GitHub 发行和下载链接核验流程 |
 | [FILES.md](../docs/FILES.md) | 按目录列出每个文件的用途和源码链接 |
 
 ## desktop
@@ -37,6 +37,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | [BUILD.md](../desktop/BUILD.md) | 列出 Windows 打包工具与原始组件来源 |
+| [dev.cjs](../desktop/dev.cjs) | 准备预览依赖、编译和启动独立的开发窗口 |
 | [Wenqi.cs](../desktop/Wenqi.cs) | 创建桌面窗口、管理本机服务和打开原文 |
 | [Smoke.cs](../desktop/Smoke.cs) | 在独立测试库中验证桌面窗口和跨语言检索 |
 | [build.cjs](../desktop/build.cjs) | 校验运行库、编译 Windows 客户端并生成安装程序 |
@@ -62,6 +63,8 @@
 
 | 文件 | 用途 |
 | --- | --- |
+| [dev.mjs](../client/local/dev.mjs) | 启动 Vite，转发本机请求并在后端文件改变时重启服务 |
+| [dev.test.mjs](../client/local/dev.test.mjs) | 使用临时源码副本测试热更新、会话检查和知识库保留 |
 | [download-models.mjs](../client/local/download-models.mjs) | 下载两个检索模型和分词器并校验文件 |
 | [extract.mjs](../client/local/extract.mjs) | 在工作线程中解析 PDF、Office 和文本 |
 | [hybrid.mjs](../client/local/hybrid.mjs) | 缓存向量、融合检索排名并调用重排序 |
@@ -123,10 +126,11 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [books.svg](../client/src/local/books.svg) | 保留文献库配套的书本矢量插图 |
 | [Guide.tsx](../client/src/local/Guide.tsx) | 提供可搜索的帮助问答和开发者信息 |
 | [Library.tsx](../client/src/local/Library.tsx) | 管理文件夹、上传筛选和对话框中的选择菜单 |
 | [main.tsx](../client/src/local/main.tsx) | 组织对话、历史记录、知识库和设置的界面状态 |
+| [entry.tsx](../client/src/local/entry.tsx) | 把 React 主界面挂载到窗口，方便单独热更新界面组件 |
+| [documentUtils.ts](../client/src/local/documentUtils.ts) | 生成文献原文链接、格式化文件信息、提交表单数据 |
 | [modelHelp.ts](../client/src/local/modelHelp.ts) | 为各个模型提供通俗易懂的功能说明 |
 | [Panels.tsx](../client/src/local/Panels.tsx) | 编辑阅读偏好、检索策略和模型连接 |
 | [Providers.tsx](../client/src/local/Providers.tsx) | 展示服务商教程并预填模型地址与 ID |

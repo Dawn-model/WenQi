@@ -25,6 +25,7 @@ import {
 import { Help, About } from "./Guide";
 import { modelHelp } from "./modelHelp";
 import { requestApi } from "../api/httpClient";
+import { fmt, original, write } from "./documentUtils";
 
 export type Folder = { id: string; name: string };
 export type Doc = {
@@ -73,24 +74,6 @@ export type Settings = {
   embeddingId: string;
   rerankId: string;
 };
-export const original = (id: string, page?: number | null) =>
-  "/v1/files/" + id + "/original" + (page ? "#page=" + page : "");
-export const write = <T,>(path: string, body: unknown, method = "POST") =>
-  requestApi<T>(path, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-export const fmt = (d: Doc) =>
-  [
-    d.pages ? d.pages + " 页" : "",
-    d.count + " 个片段",
-    d.size > 1048576
-      ? (d.size / 1048576).toFixed(1) + " MB"
-      : Math.ceil(d.size / 1024) + " KB",
-  ]
-    .filter(Boolean)
-    .join("   ·   ");
 export const DocIcon = ({ ext }: { ext: string }) => (
   <span className={"fileicon " + ext}>
     {ext === "docx" ? "DOC" : ext === "xlsx" ? "XLS" : ext.toUpperCase()}

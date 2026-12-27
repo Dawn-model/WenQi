@@ -1,0 +1,8 @@
+{
+  "name": "wenqi-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "node desktop/dev.cjs",
+    "dev:test": "node client/local/dev.test.mjs"
+  }
+}

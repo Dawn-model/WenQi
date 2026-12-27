@@ -1,6 +1,35 @@
 # 文栖 Windows x64 构建
 
-只想安装文栖？[下载 Windows 安装包（.exe）](https://github.com/Dawn-model/WenQi/releases/download/v1.4.2/Wenqi-Setup-1.4.2-x64.exe)，双击后按向导安装。以下内容供需要自行编译源码的开发者使用。
+只想安装文栖？[下载 Windows 安装包（.exe）](https://github.com/Dawn-model/WenQi/releases/download/v1.4.2-r1/Wenqi-Setup-1.4.2-x64.exe)，双击后按向导安装。以下内容供需要自行编译源码的开发者使用。
+
+## 开发预览
+
+在 Windows 10 / 11 x64 上准备 Node.js 24 x64（推荐 24.16.0）和 [Microsoft Edge WebView2 运行库](https://developer.microsoft.com/microsoft-edge/webview2/)。用 VS Code 打开包含根目录 `package.json` 的源码文件夹。选择「终端 → 新建终端」，运行
+
+```powershell
+npm run dev
+```
+
+首次启动会按锁文件安装前端和检索服务依赖，下载并校验 WebView2 SDK，再编译「文栖 · 开发预览」窗口。以后直接运行同一条命令即可。若 PowerShell 提示无法加载 npm.ps1，改用 `npm.cmd run dev`。保持终端运行，关闭预览窗口或在终端按 Ctrl+C 即可结束。
+
+### 试着改一句话
+
+1. 打开 [main.tsx](../client/src/local/main.tsx)，用 Ctrl+F 搜索「今天想读点什么？」。
+2. 把这句话改成「今天想读哪篇论文？」，保留前面显示昵称的代码。按 Ctrl+S，在「新对话」里看效果。
+3. 按 Ctrl+Z 再按 Ctrl+S，恢复原来的文字。更多组件见[文件导航](../docs/FILES.md)。
+
+| 修改位置 | 保存后的效果 |
+| --- | --- |
+| `client/src/local/*.tsx`、`styles.css` | 自动更新界面。修改组件结构时可能重新加载页面 |
+| `client/local/` 中的 server、library、model、inference、hybrid、search、extract 模块 | 自动重启本机服务并刷新窗口，正在进行的对话或导入会中断 |
+| `desktop/Wenqi.cs`、开发启动脚本 | 关闭窗口后重新运行 `npm run dev` |
+| `desktop/installer.nsi` | 重新构建安装包后查看安装向导 |
+
+预览使用项目内的 `local-data/preview/` 保存测试知识库、设置和窗口数据，与已安装的文栖分开。重开预览可继续使用开发库。若启用外部模型，请使用适合发往该接口的测试文献。
+
+只改界面无需先下载模型。全新源码在缺少本地模型时可以使用 BM25。要体验混合检索，请先关闭预览，再依次运行 `npm.cmd --prefix client run models:setup` 和 `npm run dev`。如有需要，在「设置 → 检索设置」选择「使用本机推荐配置」。
+
+在已准备好依赖的机器上，运行 `npm run dev:test` 可用 Edge 在临时副本中测试热更新。开发预览只反映当前源码，发布给其他用户时仍需构建 EXE。
 
 ## 对外分发与数字签名
 

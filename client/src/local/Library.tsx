@@ -22,11 +22,9 @@ import {
   type Folder as Collection,
   type Model,
   DocIcon,
-  fmt,
   Modal,
-  original,
-  write,
 } from "./Panels";
+import { fmt, original, write } from "./documentUtils";
 import { requestApi } from "../api/httpClient";
 import { modelHelp, noChat } from "./modelHelp";
 
