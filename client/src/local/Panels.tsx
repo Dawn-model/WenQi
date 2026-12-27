@@ -597,7 +597,6 @@ export function Preferences({
                                 : "缺少本机模型文件"
                               : m.model + " · " + new URL(m.base).hostname}
                           </div>
-                          <small className="modelHelp">{modelHelp(m)}</small>
                         </div>
                         {m.builtin ? (
                           <button
@@ -650,11 +649,6 @@ export function Preferences({
                     {kind === "chat" ? "添加模型" : "添加自定义" + kinds[kind]}
                   </button>
                 </div>
-                <p className="hint">
-                  {kind === "chat"
-                    ? "在对话框左下角切换。所选模型会收到问题、近期同范围对话、个人简介、偏好和命中文献片段。"
-                    : "内置模型已可在「检索设置」中选择。只有使用其他服务时才需要添加自定义接口。"}
-                </p>
               </>
             ) : (
               <>

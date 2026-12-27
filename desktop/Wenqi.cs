@@ -15,8 +15,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyCompany("共路Party")]
 [assembly: AssemblyProduct("文栖")]
 [assembly: AssemblyCopyright("Dawn Wang · 共路Party")]
-[assembly: AssemblyVersion("1.4.2.0")]
-[assembly: AssemblyFileVersion("1.4.2.0")]
+[assembly: AssemblyVersion("1.4.3.0")]
+[assembly: AssemblyFileVersion("1.4.3.0")]
 
 sealed partial class Wenqi : Form {
     private readonly string token = Guid.NewGuid().ToString("N");

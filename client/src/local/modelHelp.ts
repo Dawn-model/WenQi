@@ -33,7 +33,6 @@ const defaults = {
     "把问题和原文转成可比较的数字，即使用词不同，也能按意思找到相关段落。",
   reranker: "再读一遍候选片段，把和问题更相关的文献排到前面。",
 };
-export const noChat = "只查文献、显示原文和出处，不生成回答。";
 export function modelHelp(m: Pick<Model, "kind" | "model">) {
   const key = m.model.trim().toLowerCase();
   return Object.prototype.hasOwnProperty.call(guide, key)

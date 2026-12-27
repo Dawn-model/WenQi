@@ -417,11 +417,6 @@ main {
   color: var(--accent);
   background: var(--tint);
 }
-.popup button > div > span {
-  font-size: 12px;
-  color: var(--muted);
-  display: block;
-}
 .popup button.manage {
   margin-top: 6px;
   position: relative;
@@ -1074,17 +1069,8 @@ article a {
   overflow-wrap: anywhere;
   font-weight: 400;
 }
-.modelRow .modelHelp,
 .presetInfo .modelHelp {
   font-size: 11.5px;
-}
-.composer .chatHelp {
-  margin: 6px 7px 0;
-  color: var(--dim);
-}
-.popup .modelHelp {
-  font-size: 11.5px;
-  color: var(--dim);
 }
 .strategy {
   border: 1px solid var(--line);

@@ -35,7 +35,6 @@ import {
 } from "./Panels";
 import { original, write } from "./documentUtils";
 import { LibraryView, Pickers } from "./Library";
-import { modelHelp, noChat } from "./modelHelp";
 import "./styles.css";
 function selection(folders: Folder[], stored: string | null) {
   if (stored === null)
@@ -151,7 +150,6 @@ export default function App() {
   };
   const doc = docs.find((d) => d.id === detail);
   const locked = isLoading || loadingChat || !ready;
-  const currentModel = settings?.models.find((m) => m.id === modelId);
   const home = !activeSessionId && !messages.length;
   function newChat(value = "") {
     if (locked) return;
@@ -283,13 +281,6 @@ export default function App() {
         <Pickers
           folders={folders}
           models={settings?.models.filter((m) => m.kind === "chat") || []}
-          retrieval={
-            (settings?.mode === "hybrid"
-              ? "混合检索"
-              : settings?.mode === "vector"
-                ? "向量检索"
-                : "BM25") + (settings?.rerankId ? " + 重排序" : "")
-          }
           modelId={modelId}
           folderIds={folderIds}
           model={model}
@@ -311,9 +302,6 @@ export default function App() {
           )}
         </button>
       </div>
-      <small className="modelHelp chatHelp" aria-live="polite">
-        {currentModel ? modelHelp(currentModel) : noChat}
-      </small>
     </div>
   );
   return (

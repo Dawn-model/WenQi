@@ -202,14 +202,24 @@ try {
   await click("保存设置");
   await p.getByText("已保存", { exact: true }).waitFor();
   await click("模型管理");
+  const checkModelList = async () => {
+    await p.locator(".modelList").waitFor();
+    assert.equal(
+      await p.locator(".modelList + .hint, .modelRow .modelHelp").count(),
+      0,
+    );
+  };
   await click("向量模型");
+  await checkModelList();
   await click("测试模型");
   await p.getByText("连接成功 · 384 维向量").waitFor();
   await shot("builtin");
   await click("重排序模型");
+  await checkModelList();
   await click("测试模型");
   await p.getByText("连接成功", { exact: true }).waitFor();
   await click("对话模型");
+  await checkModelList();
   await click("添加模型");
   await p.getByLabel("显示名称").fill("阅读助手");
   await p
@@ -220,16 +230,16 @@ try {
   await shot("settings");
   await click("保存模型");
   await p.getByTitle("编辑模型").waitFor();
+  await checkModelList();
   await click("关闭");
   await p.getByTitle("切换模型").click();
-  assert.ok(
-    (await p.getByRole("menuitemradio").first().innerText()).includes("无模型"),
-  );
+  assert.deepEqual(await p.getByRole("menuitemradio").allInnerTexts(), [
+    "无模型",
+    "阅读助手",
+  ]);
   await p.getByRole("menuitemradio").last().click();
-  await p
-    .locator(".chatHelp")
-    .filter({ hasText: "生成回答，可用于" })
-    .waitFor();
+  assert.equal(await p.getByTitle("切换模型").innerText(), "阅读助手");
+  assert.equal(await p.locator(".composer .modelHelp").count(), 0);
   await p.getByTitle("选择知识库").click();
   await click("清空");
   await p.keyboard.press("Escape");
@@ -263,7 +273,8 @@ try {
   await p.keyboard.press("Escape");
   await p.getByTitle("切换模型").click();
   await p.getByRole("menuitemradio").first().click();
-  await p.locator(".chatHelp").filter({ hasText: "只查文献" }).waitFor();
+  assert.equal(await p.getByTitle("切换模型").innerText(), "无模型");
+  assert.equal(await p.locator(".composer .modelHelp").count(), 0);
   await click("新对话");
   await p.reload();
   await p.getByText("读者，今天想读点什么？").waitFor();

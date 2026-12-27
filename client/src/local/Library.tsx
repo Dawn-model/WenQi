@@ -26,7 +26,6 @@ import {
 } from "./Panels";
 import { fmt, original, write } from "./documentUtils";
 import { requestApi } from "../api/httpClient";
-import { modelHelp, noChat } from "./modelHelp";
 
 type LibraryProps = {
   folders: Collection[];
@@ -339,7 +338,6 @@ export function LibraryView({
 }
 
 type PickerProps = {
-  retrieval: string;
   folders: Collection[];
   models: Model[];
   modelId: string;
@@ -351,7 +349,6 @@ type PickerProps = {
   locked: boolean;
 };
 export function Pickers({
-  retrieval,
   folders,
   models,
   modelId,
@@ -403,10 +400,7 @@ export function Pickers({
         </button>
         {popup === "models" && (
           <div className="popup">
-            {[
-              { id: "", label: "无模型", model: "仅检索 · " + retrieval },
-              ...models,
-            ].map((m) => (
+            {[{ id: "", label: "无模型" }, ...models].map((m) => (
               <button
                 key={m.id}
                 role="menuitemradio"
@@ -416,14 +410,7 @@ export function Pickers({
                   show("");
                 }}
               >
-                <div className="truncate">
-                  <b>{m.label}</b>
-                  <span className="modelHelp">
-                    {m.id
-                      ? modelHelp({ model: m.model, kind: "chat" })
-                      : noChat + " " + m.model}
-                  </span>
-                </div>
+                <b className="truncate">{m.label}</b>
                 {m.id === modelId && <Check />}
               </button>
             ))}
