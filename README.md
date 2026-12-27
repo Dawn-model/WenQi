@@ -77,7 +77,5 @@ v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https:/
 ---
 
 <p align="center">
-  <a href="./docs/usage.md">使用指南</a> · <a href="./PRIVACY.md">隐私说明</a><br>
-  <a href="./docs/FILES.md">源码导航</a> · <a href="./desktop/BUILD.md">构建指南</a><br>
   Dawn Wang · 共路Party &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
 </p>
