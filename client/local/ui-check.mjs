@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { randomUUID } from "node:crypto";
+import { samplePdf } from "./sample-pdf.mjs";
 
 const dir = fileURLToPath(new URL("./test-output/", import.meta.url));
 mkdirSync(dir, { recursive: true });
@@ -16,29 +17,9 @@ process.env.LIBRARY_HOME = dir;
 const { db, saveFolder, ingest } = await import("./library.mjs");
 const { extract } = await import("./extract.mjs");
 const sample = saveFolder("示例文献");
-const stream =
-  "BT /F1 12 Tf 50 700 Td (Retrieval augmented generation: a survey of RAG.) Tj ET";
-const objects = [
-  "<< /Type /Catalog /Pages 2 0 R >>",
-  "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
-  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-  "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream",
-];
-let paper = "%PDF-1.4\n",
-  xref = "xref\n0 6\n0000000000 65535 f \n";
-for (const [index, obj] of objects.entries()) {
-  xref += String(paper.length).padStart(10, "0") + " 00000 n \n";
-  paper += index + 1 + " 0 obj\n" + obj + "\nendobj\n";
-}
-paper +=
-  xref +
-  "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" +
-  paper.length +
-  "\n%%EOF\n";
 await ingest(
   "大语言模型检索增强综述.pdf",
-  Buffer.from(paper),
+  samplePdf("Retrieval augmented generation: a survey of RAG."),
   sample.id,
   extract,
 );

@@ -1,6 +1,6 @@
 import { unzipSync, strFromU8 } from "fflate";
 import { SaxesParser } from "saxes";
-import { parentPort, workerData } from "node:worker_threads";
+import { arrayBuffer } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
 
 function office(bytes, ext) {
@@ -118,10 +118,14 @@ export async function extract(bytes, ext) {
   if (!chunks.length) throw Error("没有可提取的文字，扫描件请先做 OCR");
   return { chunks, pages: ext === "pdf" ? pages.length : null };
 }
-if (parentPort) {
+if (import.meta.main && process.send) {
+  process.once("disconnect", () => process.exit(1));
+  let result;
   try {
-    parentPort.postMessage(await extract(workerData.bytes, workerData.ext));
+    const bytes = new Uint8Array(await arrayBuffer(process.stdin));
+    result = await extract(bytes, process.argv[2]);
   } catch (e) {
-    parentPort.postMessage({ error: e.message });
+    result = { error: e.message };
   }
+  process.send(result, (error) => process.exit(error ? 1 : 0));
 }

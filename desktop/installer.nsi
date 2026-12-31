@@ -4,23 +4,23 @@ Unicode true
 !include "WinVer.nsh"
 !include "LogicLib.nsh"
 Name "文栖"
-OutFile "Wenqi-Setup-1.4.3-x64.exe"
+OutFile "Wenqi-Setup-1.4.4-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\Wenqi"
 RequestExecutionLevel user
 SetCompressor zlib
 ShowInstDetails nevershow
 BrandingText "共路Party  ·  Dawn Wang"
-VIProductVersion "1.4.3.0"
+VIProductVersion "1.4.4.0"
 VIAddVersionKey "ProductName" "文栖"
 VIAddVersionKey "CompanyName" "共路Party"
 VIAddVersionKey "FileDescription" "文栖 · 本地文献助手"
-VIAddVersionKey "FileVersion" "1.4.3"
+VIAddVersionKey "FileVersion" "1.4.4"
 VIAddVersionKey "LegalCopyright" "Dawn Wang · 共路Party"
 !define MUI_ICON "wenqi.ico"
 !define MUI_UNICON "wenqi.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "欢迎安装文栖"
-!define MUI_WELCOMEPAGE_TEXT "文栖 · 本地文献助手  1.4.3$\r$\n$\r$\n安装程序已包含运行环境、向量检索和重排序模型。安装后即可离线查找文献。$\r$\n$\r$\n请先退出正在运行的文栖。程序将安装到当前 Windows 账户，并创建桌面与开始菜单快捷方式。$\r$\n$\r$\n若缺少微软运行库，安装时可能会请求管理员许可。"
+!define MUI_WELCOMEPAGE_TEXT "文栖 · 本地文献助手  1.4.4$\r$\n$\r$\n安装程序已包含运行环境、向量检索和重排序模型。安装后即可离线查找文献。$\r$\n$\r$\n请先退出正在运行的文栖。程序将安装到当前 Windows 账户，并创建桌面与开始菜单快捷方式。$\r$\n$\r$\n若缺少微软运行库，安装时可能会请求管理员许可。"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Wenqi.exe"
@@ -85,7 +85,7 @@ Section "文栖"
   CreateShortCut "$DESKTOP\文栖.lnk" "$INSTDIR\Wenqi.exe"
   CreateShortCut "$SMPROGRAMS\文栖.lnk" "$INSTDIR\Wenqi.exe"
   WriteRegStr HKCU "${ARP}" "DisplayName" "文栖"
-  WriteRegStr HKCU "${ARP}" "DisplayVersion" "1.4.3"
+  WriteRegStr HKCU "${ARP}" "DisplayVersion" "1.4.4"
   WriteRegStr HKCU "${ARP}" "Publisher" "Dawn Wang · 共路Party"
   WriteRegStr HKCU "${ARP}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${ARP}" "DisplayIcon" "$INSTDIR\Wenqi.exe"

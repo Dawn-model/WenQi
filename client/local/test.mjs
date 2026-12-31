@@ -6,6 +6,7 @@ import { mkdtempSync, unlinkSync, rmdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { zipSync, strToU8 } from "fflate";
+import { samplePdf } from "./sample-pdf.mjs";
 const dir = mkdtempSync(join(tmpdir(), "wenqi-"));
 process.env.LIBRARY_HOME = dir;
 const {
@@ -66,6 +67,22 @@ test("批量导入、重复检测、综述过滤和指代", async () => {
   db.prepare("UPDATE files SET active=0 WHERE id=?").run(paper.id);
   assert.equal(retrieve("推荐知识图谱综述").selected.length, 0);
   db.prepare("UPDATE files SET active=1 WHERE id=?").run(paper.id);
+});
+test("连续导入 12 份 PDF，损坏文件不影响后续入库和检索", async () => {
+  const id = saveFolder("批量 PDF").id;
+  const ids = [];
+  for (let i = 0; i < 12; i++) {
+    if (i === 6)
+      await assert.rejects(put("损坏.pdf", Buffer.from("invalid PDF"), id));
+    const marker = "entry" + i + "end";
+    const pdf = samplePdf("Batch document " + marker);
+    const doc = await put("文献" + i + ".pdf", pdf, id);
+    ids.push(doc.id);
+    assert.equal(doc.count, 1);
+    assert.deepEqual(searchFiles(id, marker), [doc.id]);
+  }
+  assert.equal(files().filter((f) => f.folderId === id).length, ids.length);
+  assert.deepEqual(searchFiles(id, "Batch").sort(), ids.sort());
 });
 test("解析 Word 和 Excel 文本", async () => {
   const docx = zipSync({

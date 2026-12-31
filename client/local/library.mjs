@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Worker } from "node:worker_threads";
+import { fork } from "node:child_process";
 
 export const dataDir =
   process.env.LIBRARY_HOME ||
@@ -175,22 +175,33 @@ const reviewRe =
   /综述|述评|研究进展|文献回顾|系统性回顾|\b(surveys?|reviews?|overview|meta.analysis)\b/i;
 function parseAsync(bytes, ext) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL("./extract.mjs", import.meta.url), {
-      workerData: { bytes, ext },
-      resourceLimits: { maxOldGenerationSizeMb: 512 },
+    // Native PDF dependencies can crash the whole server even in a Worker.
+    // Give each file a fresh process and wait for it to exit before indexing.
+    const child = fork(new URL("./extract.mjs", import.meta.url), [ext], {
+      execArgv: ["--max-old-space-size=512"],
+      stdio: ["pipe", "ignore", "inherit", "ipc"],
+      serialization: "advanced",
+      windowsHide: true,
+      timeout: 120000,
     });
-    const timer = setTimeout(() => {
-      reject(Error("解析超时，请拆分后上传"));
-      worker.terminate();
-    }, 120000);
-    worker.once("message", (r) =>
-      r.error ? reject(Error(r.error)) : resolve(r),
-    );
-    worker.once("error", reject);
-    worker.once("exit", () => {
-      clearTimeout(timer);
-      reject(Error("解析进程已退出"));
+    let result,
+      inputFailed = false;
+    child.once("message", (message) => {
+      result = message;
     });
+    child.on("error", () => reject(Error("无法启动文件解析进程")));
+    // A parser that exits early can also close the input pipe mid-write.
+    child.stdin?.on("error", () => {
+      inputFailed = true;
+    });
+    child.once("close", (code) => {
+      if (child.killed) reject(Error("解析超时，请拆分后上传"));
+      else if (code !== 0 || inputFailed || !result)
+        reject(Error("文件解析进程异常退出"));
+      else if (result.error) reject(Error(result.error));
+      else resolve(result);
+    });
+    child.stdin?.end(bytes);
   });
 }
 export async function ingest(name, bytes, folderId, parse = parseAsync) {

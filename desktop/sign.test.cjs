@@ -16,7 +16,7 @@ test("拒绝缺失证书、工具和不合法的时间戳地址", () => {
 test("主程序和安装程序均签名后立即验签", () => {
   const calls = [];
   const sign = createSigner(config, (_, args) => calls.push(args));
-  for (const file of ["Wenqi.exe", "Wenqi-Setup-1.4.3-x64.exe"]) {
+  for (const file of ["Wenqi.exe", "Wenqi-Setup-1.4.4-x64.exe"]) {
     sign(file);
     const [a, b] = calls.splice(0);
     assert.equal(a[0], "sign");

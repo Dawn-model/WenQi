@@ -104,6 +104,7 @@ if (sourceOnly) {
     "client/vite.local.ts",
     ".github/workflows/windows-build.yml",
     "client/local/download-models.mjs",
+    "client/local/sample-pdf.mjs",
     "client/local/test.mjs",
     "client/local/release.mjs",
     "client/local/index-local.mjs",
