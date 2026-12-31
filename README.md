@@ -70,5 +70,5 @@ v1.4.2 安装包尚未签名。仅当文件来自[文栖官方发行页](https:/
 ---
 
 <p align="center">
-  Dawn Wang · 共路Party &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
+  Dawn Wang · 共路(GongLu)集体 &nbsp; ｜ &nbsp; 基于 <a href="https://github.com/zhanghang2017/AI-chat-rag">AI-chat-rag</a> 二次开发 · <a href="./LICENSE">MIT 许可</a>
 </p>
